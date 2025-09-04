@@ -1,0 +1,50 @@
+/* Mobile-first */
+.layout {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+/* Navbar for mobile */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Content area */
+.content {
+  margin-top: 16px;
+}
+
+/* Desktop styles */
+@media (min-width: 1024px) {
+  .layout {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 240px 1fr;
+    grid-template-areas:
+      "nav nav"
+      "sidebar content";
+    gap: 16px;
+  }
+
+  .navbar {
+    grid-area: nav;
+  }
+
+  .sidebar {
+    grid-area: sidebar;
+    display: block;
+  }
+
+  .content {
+    grid-area: content;
+    margin-top: 0;
+  }
+}
+
+/* Hide sidebar on mobile */
+.sidebar {
+  display: none;
+}
